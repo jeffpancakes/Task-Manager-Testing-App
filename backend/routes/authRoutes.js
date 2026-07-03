@@ -32,7 +32,7 @@ router.post('/register', async (req, res, next) => {
 
     if (!isValidEmail(email)) {
       return res.status(400).json({
-        message: 'Zadejte platný email.',
+        message: 'Zadejte platný e-mail.',
       });
     }
 
@@ -56,7 +56,7 @@ router.post('/register', async (req, res, next) => {
 
     if (exists) {
       return res.status(409).json({
-        message: 'Uživatel s tímto emailem už existuje.',
+        message: 'Uživatel s tímto e-mailem už existuje.',
       });
     }
 
@@ -87,7 +87,7 @@ router.post('/login', async (req, res, next) => {
 
     if (!email || !password) {
       return res.status(400).json({
-        message: 'Vyplňte email a heslo.',
+        message: 'Vyplňte e-mail a heslo.',
       });
     }
 
@@ -99,7 +99,7 @@ router.post('/login', async (req, res, next) => {
 
     if (!user) {
       return res.status(401).json({
-        message: 'Neplatný email nebo heslo.',
+        message: 'Neplatný e-mail nebo heslo.',
       });
     }
 
@@ -107,7 +107,7 @@ router.post('/login', async (req, res, next) => {
 
     if (!isPasswordValid) {
       return res.status(401).json({
-        message: 'Neplatný email nebo heslo.',
+        message: 'Neplatný e-mail nebo heslo.',
       });
     }
 

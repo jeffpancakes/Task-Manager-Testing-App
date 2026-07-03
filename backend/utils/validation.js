@@ -9,8 +9,6 @@ export function validateTaskInput({
   priority,
   dueDate,
 }) {
-  const allowedCategories = ['škola', 'práce', 'osobní', 'ostatní'];
-  const allowedPriorities = ['low', 'medium', 'high'];
 
   if (!title || title.trim().length < 3) {
     return 'Název úkolu musí mít alespoň 3 znaky.';
@@ -22,22 +20,6 @@ export function validateTaskInput({
 
   if (description && description.length > 500) {
     return 'Popis úkolu může mít maximálně 500 znaků.';
-  }
-
-  if (!category) {
-    return 'Vyberte kategorii úkolu.';
-  }
-
-  if (!allowedCategories.includes(category)) {
-    return 'Vyberte platnou kategorii úkolu.';
-  }
-
-  if (!priority) {
-    return 'Vyberte prioritu úkolu.';
-  }
-
-  if (!allowedPriorities.includes(priority)) {
-    return 'Vyberte platnou prioritu úkolu.';
   }
 
   if (dueDate && dueDate < new Date().toISOString().slice(0, 10)) {
