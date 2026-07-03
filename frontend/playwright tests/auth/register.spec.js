@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('Registrace', async ({ page }) => {
+test('Registrace / Existující e-mail', async ({ page }) => {
   await page.goto('http://localhost:5173/register');
   await expect(page.getByText('RegistraceVytvořte si nový úč')).toBeVisible();
   await page.getByRole('textbox', { name: 'Jan Novák' }).click();
@@ -12,7 +12,7 @@ test('Registrace', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Potvrzení hesla' }).click();
   await page.getByRole('textbox', { name: 'Potvrzení hesla' }).fill('test12345');
   await page.getByRole('button', { name: 'Zaregistrovat se' }).click();
-  await expect(page.getByRole('main')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Seznam úkolů' })).toBeVisible();
 });
 
 test('Registrace - prázdný formulář', async ({ page }) => {
@@ -20,7 +20,7 @@ test('Registrace - prázdný formulář', async ({ page }) => {
   await expect(page.getByText('RegistraceVytvořte si nový úč')).toBeVisible();
   await page.getByRole('button', { name: 'Zaregistrovat se' }).click();
   await expect(page.getByText('Jméno musí mít alespoň 2')).toBeVisible();
-  await expect(page.getByText('Email je povinný')).toBeVisible();
+  await expect(page.getByText('E-mail je povinný')).toBeVisible();
   await expect(page.getByText('Heslo musí mít alespoň 8 znaků')).toBeVisible();
 });
 
@@ -32,12 +32,12 @@ test('Registrace - příliš dlouhé jméno', async ({ page }) => {
   await expect(page.getByText('Jméno nesmí být delší než 30 znaků')).toBeVisible();
 });
 
-test('Registrace - neplatný email', async ({ page }) => {
+test('Registrace - neplatný e-mail', async ({ page }) => {
   await page.goto('http://localhost:5173/register');
   await expect(page.getByText('RegistraceVytvořte si nový úč')).toBeVisible();
-  await page.getByRole('textbox', { name: 'jan@example.cz' }).fill('notanemail');
+  await page.getByRole('textbox', { name: 'jan@example.cz' }).fill('notane-mail');
   await page.getByRole('button', { name: 'Zaregistrovat se' }).click();
-  await expect(page.getByText('Email není ve správném formátu.')).toBeVisible();
+  await expect(page.getByText('E-mail není ve správném formátu.')).toBeVisible();
 });
 
 test('Registrace - krátké heslo', async ({ page }) => {

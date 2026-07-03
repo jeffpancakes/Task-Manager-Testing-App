@@ -8,5 +8,5 @@ export async function login(page) {
     await page.getByRole('textbox', { name: 'Vaše heslo' }).click();
     await page.getByRole('textbox', { name: 'Vaše heslo' }).fill('test12345');
     await page.getByRole('button', { name: 'Přihlásit se' }).click();
-    await expect(page.getByRole('main')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Seznam úkolů' })).toBeVisible();
 }
