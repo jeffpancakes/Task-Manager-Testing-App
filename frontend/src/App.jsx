@@ -68,6 +68,15 @@ export default function App() {
             path="/profile"
             element={
               <ProtectedRoute user={user}>
+                <Navigate to={`/profile/${user?.id}`} replace />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile/:userId"
+            element={
+              <ProtectedRoute user={user}>
                 <Profile user={user} onProfileUpdate={handleProfileUpdate} />
               </ProtectedRoute>
             }

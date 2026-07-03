@@ -11,7 +11,7 @@ export default function Navbar({ user, onLogout }) {
       {user && (
         <nav className="nav">
           <Link to="/tasks">Úkoly</Link>
-          <Link to="/profile">Profil</Link>
+          <Link to={`/profile/${user.id}`}>Profil</Link>
           <button type="button" onClick={onLogout}>
             Odhlásit
           </button>

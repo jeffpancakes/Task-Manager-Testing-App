@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { apiRequest } from '../api.js';
 import Loader from '/components/Loader.jsx';
 
 export default function Profile({ user, onProfileUpdate }) {
+  const navigate = useNavigate();
+  const { userId } = useParams();
   const [profile, setProfile] = useState(null);
   const [name, setName] = useState(user.name);
   const [loading, setLoading] = useState(true);
@@ -27,8 +30,13 @@ export default function Profile({ user, onProfileUpdate }) {
   }
 
   useEffect(() => {
+    if (user && userId !== user.id) {
+      navigate(`/profile/${user.id}`, { replace: true });
+      return;
+    }
+
     loadProfile();
-  }, []);
+  }, [user, userId, navigate]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -100,9 +108,6 @@ export default function Profile({ user, onProfileUpdate }) {
           <p>
             <strong>Datum registrace:</strong>{' '}
             {new Date(profile.user.createdAt).toLocaleDateString('cs-CZ')}
-          </p>
-          <p>
-            <strong>ID uživatele:</strong> {profile.user.id}
           </p>
         </div>
 
