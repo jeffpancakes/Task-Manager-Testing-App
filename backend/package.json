@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "cross-env NODE_ENV=test node server.js",
+    "reset:test-db": "node scripts/resetTestDatabase.js",
     "dev": "node --watch server.js"
   },
   "dependencies": {
