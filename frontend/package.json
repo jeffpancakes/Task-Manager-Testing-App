@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "selenium:login": "node selenium/login.test.js",
+    "selenium:tasks": "node selenium/tasks.test.js",
+    "selenium:profile": "node selenium/profile.test.js",
+    "selenium": "npm run selenium:login && npm run selenium:tasks && npm run selenium:profile"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.2.1",
@@ -18,6 +22,13 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^25.9.3",
-    "cypress": "^15.18.0"
+    "chromedriver": "^149.0.4",
+    "cypress": "^15.18.0",
+    "selenium-webdriver": "^4.45.0"
+  },
+  "allowScripts": {
+    "chromedriver@150.0.1": true,
+    "cypress@15.18.0": true,
+    "esbuild@0.21.5": true
   }
 }
