@@ -10,8 +10,8 @@ describe('Registrace', () => {
   it('Registrace / Existující e-mail', () => {
     cy.get('input').eq(0).type('Test User');
     cy.get('input').eq(1).type('test.user@test.cz');
-    cy.get('input').eq(2).type('test12345');
-    cy.get('input').eq(3).type('test12345');
+    cy.get('input').eq(2).type('test12345!');
+    cy.get('input').eq(3).type('test12345!');
     cy.contains('button', 'Zaregistrovat').click();
     cy.url().should('include', '/tasks');
     cy.contains('h1', 'Seznam úkolů').should('be.visible');

@@ -8,9 +8,9 @@ test('Registrace / Existující e-mail', async ({ page }) => {
   await page.getByRole('textbox', { name: 'jan@example.cz' }).click();
   await page.getByRole('textbox', { name: 'jan@example.cz' }).fill('test.user@test.cz');
   await page.getByRole('textbox', { name: 'Vaše heslo' }).click();
-  await page.getByRole('textbox', { name: 'Vaše heslo' }).fill('test12345');
+  await page.getByRole('textbox', { name: 'Vaše heslo' }).fill('test12345!');
   await page.getByRole('textbox', { name: 'Potvrzení hesla' }).click();
-  await page.getByRole('textbox', { name: 'Potvrzení hesla' }).fill('test12345');
+  await page.getByRole('textbox', { name: 'Potvrzení hesla' }).fill('test12345!');
   await page.getByRole('button', { name: 'Zaregistrovat se' }).click();
   await expect(page.getByRole('heading', { name: 'Seznam úkolů' })).toBeVisible();
 });

@@ -6,7 +6,7 @@
 Cypress.Commands.add('login', () => {
   cy.visit('/login');
   cy.get('input[placeholder="Váš e-mail"]').type('test.user@test.cz');
-  cy.get('input[placeholder="Vaše heslo"]').type('test12345');
+  cy.get('input[placeholder="Vaše heslo"]').type('test12345!');
   cy.contains('button', 'Přihlásit').click();
   cy.url().should('include', '/tasks');
 });

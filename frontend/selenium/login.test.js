@@ -17,7 +17,7 @@ try {
 
   await driver
     .findElement(By.css('input[placeholder="Vaše heslo"]'))
-    .sendKeys('test12345');
+    .sendKeys('test12345!');
 
   await driver
     .findElement(By.xpath("//button[contains(., 'Přihlásit')]"))
