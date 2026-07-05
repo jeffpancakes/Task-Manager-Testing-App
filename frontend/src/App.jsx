@@ -8,8 +8,8 @@ import Register from './pages/Register.jsx';
 import Tasks from './pages/Tasks.jsx';
 import Profile from './pages/Profile.jsx';
 
-import Navbar from '/components/Navbar.jsx';
-import ProtectedRoute from '/components/ProtectedRoute.jsx';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import TaskCreate from './pages/TaskCreate.jsx';
 import TaskEdit from './pages/TaskEdit.jsx';
 

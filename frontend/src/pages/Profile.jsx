@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { apiRequest } from '../api.js';
-import Loader from '/components/Loader.jsx';
+import Loader from '../components/Loader.jsx';
 
 export default function Profile({ user, onProfileUpdate }) {
   const navigate = useNavigate();

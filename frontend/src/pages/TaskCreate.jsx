@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { apiRequest } from '../api.js';
-import TaskForm from '/components/TaskForm.jsx';
+import TaskForm from '../components/TaskForm.jsx';
 import { validateTaskInput } from '/utils/validation.js';
 
 const emptyForm = {

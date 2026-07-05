@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { apiRequest } from '../api.js';
-import TaskItem from '/components/TaskItem.jsx';
-import TaskStats from '/components/TaskStats.jsx';
-import TaskToolbar from '/components/TaskToolbar.jsx';
-import Loader from '/components/Loader.jsx';
+import TaskItem from '../components/TaskItem.jsx';
+import TaskStats from '../components/TaskStats.jsx';
+import TaskToolbar from '../components/TaskToolbar.jsx';
+import Loader from '../components/Loader.jsx';
 
 const priorityOrder = {
   high: 3,
