@@ -24,14 +24,24 @@ export default function TaskEdit() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
+    let cancelled = false;
+
     async function loadTask() {
       setLoading(true);
+      setLoadError('');
 
       try {
         const data = await apiRequest('/tasks');
-        const foundTask = data.tasks.find((task) => task.id === id);
+
+        // Ignorování zastaralé odpovědi
+        if (cancelled) return;
+
+        const foundTask = data.tasks.find(
+          (task) => task.id === id
+        );
 
         if (!foundTask) {
           toast.error('Úkol nebyl nalezen.');
@@ -47,18 +57,33 @@ export default function TaskEdit() {
           dueDate: foundTask.dueDate || '',
           completed: foundTask.completed || false,
         });
+
       } catch (err) {
-        toast.error(`Nepodařilo se načíst úkol: ${err.message}`);
+        if (!cancelled) {
+          setLoadError(
+            `Nepodařilo se načíst úkol: ${err.message}`
+          );
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
 
     loadTask();
+
+    // Ukončení původního efektu
+    return () => {
+      cancelled = true;
+    };
   }, [id, navigate]);
 
   async function handleSubmit(event) {
     event.preventDefault();
+
+    if (loading || saving || loadError) return;
+
     setFormError('');
 
     const validationMessage = validateTaskInput(form);
@@ -78,8 +103,12 @@ export default function TaskEdit() {
 
       toast.success('Úkol byl upraven.');
       navigate('/tasks');
+
     } catch (err) {
-      toast.error(`Nepodařilo se upravit úkol: ${err.message}`);
+      toast.error(
+        `Nepodařilo se upravit úkol: ${err.message}`
+      );
+
     } finally {
       setSaving(false);
     }
@@ -87,6 +116,20 @@ export default function TaskEdit() {
 
   if (loading) {
     return <Loader text="Načítám úkol..." />;
+  }
+
+  if (loadError) {
+    return (
+      <section>
+        <div className="alert error">
+          {loadError}
+        </div>
+
+        <button onClick={() => navigate('/tasks')}>
+          Zpět na seznam úkolů
+        </button>
+      </section>
+    );
   }
 
   return (

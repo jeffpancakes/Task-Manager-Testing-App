@@ -9,6 +9,13 @@ export default function TaskForm({
   onSubmit,
   onCancelEdit,
 }) {
+  function updateField(field, value) {
+    setForm((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  }
+
   return (
     <form className="card task-form" onSubmit={onSubmit} noValidate>
       <h2>{editingId ? 'Upravit úkol' : 'Vytvořit úkol'}</h2>
@@ -18,14 +25,18 @@ export default function TaskForm({
       <label>Název*</label>
       <input
         value={form.title}
-        onChange={(event) => setForm({ ...form, title: event.target.value })}
+        onChange={(event) =>
+          updateField('title', event.target.value)
+        }
         placeholder="Např. Připravit testovací scénáře"
       />
 
       <label>Popis</label>
       <textarea
         value={form.description}
-        onChange={(event) => setForm({ ...form, description: event.target.value })}
+        onChange={(event) =>
+          updateField('description', event.target.value)
+        }
         placeholder="Volitelný popis úkolu"
       />
 
@@ -34,7 +45,9 @@ export default function TaskForm({
           <label>Kategorie</label>
           <select
             value={form.category}
-            onChange={(event) => setForm({ ...form, category: event.target.value })}
+            onChange={(event) =>
+              updateField('category', event.target.value)
+            }
           >
             <option value="škola">Škola</option>
             <option value="práce">Práce</option>
@@ -47,7 +60,9 @@ export default function TaskForm({
           <label>Priorita</label>
           <select
             value={form.priority}
-            onChange={(event) => setForm({ ...form, priority: event.target.value })}
+            onChange={(event) =>
+              updateField('priority', event.target.value)
+            }
           >
             <option value="low">Nízká</option>
             <option value="medium">Střední</option>
@@ -60,7 +75,9 @@ export default function TaskForm({
           <input
             type="date"
             value={form.dueDate}
-            onChange={(event) => setForm({ ...form, dueDate: event.target.value })}
+            onChange={(event) =>
+              updateField('dueDate', event.target.value)
+            }
           />
         </div>
       </div>
@@ -71,7 +88,7 @@ export default function TaskForm({
           type="checkbox"
           checked={form.completed || false}
           onChange={(event) =>
-            setForm({ ...form, completed: event.target.checked })
+            updateField('completed', event.target.checked)
           }
         />
 
@@ -83,15 +100,15 @@ export default function TaskForm({
       <div className="button-row">
         <button className="primary" type="submit" disabled={saving}>
           {saving
-          ? 'Ukládám...'
-          : editingId
-          ? 'Uložit změny'
-          : 'Vytvořit úkol'}
+            ? 'Ukládám...'
+            : editingId
+            ? 'Uložit změny'
+            : 'Vytvořit úkol'}
         </button>
 
         <button type="button" onClick={onCancelEdit}>
-          {editingId ? 'Zrušit' : 'Zrušit'}
-       </button>
+          Zrušit
+        </button>
       </div>
     </form>
   );
