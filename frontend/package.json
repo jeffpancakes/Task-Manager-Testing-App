@@ -22,7 +22,6 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^25.9.3",
-    "chromedriver": "^149.0.4",
     "cypress": "^15.18.0",
     "selenium-webdriver": "^4.45.0"
   },

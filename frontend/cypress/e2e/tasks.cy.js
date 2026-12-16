@@ -71,16 +71,41 @@ describe('Úkoly', () => {
       .should('be.visible');
   });
 
+  
+  
   it('Odstranění úkolu', () => {
-    createTask('Úkol pro odstranění');
+    const title = `Úkol pro odstranění ${Date.now()}`;
 
-    cy.on('window:confirm', () => true);
+    createTask(title);
 
-    cy.contains('article', 'Úkol pro odstranění')
+    cy.window().then((win) => {
+      cy.stub(win, 'confirm')
+        .returns(true)
+        .as('confirmDialog');
+    });
+
+    cy.intercept('DELETE', '**/tasks/*').as('deleteTask');
+
+    cy.contains('article', title)
       .contains('button', 'Odstranit')
       .click();
 
-    cy.contains('Úkol byl odstraněn').should('be.visible');
-    cy.contains('Úkol pro odstranění').should('not.exist');
+    cy.get('@confirmDialog').should(
+      'have.been.calledWith',
+      'Opravdu chcete tento úkol odstranit?'
+    );
+
+    cy.wait('@deleteTask', { timeout: 10000 })
+      .its('response.statusCode')
+      .should('eq', 204);
+
+    cy.contains('Úkol byl odstraněn.', {
+      timeout: 10000
+    }).should('be.visible');
+
+    cy.contains('article', title, {
+      timeout: 10000
+    }).should('not.exist');
   });
+
 });

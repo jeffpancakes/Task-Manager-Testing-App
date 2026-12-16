@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
-  testDir: 'tests',
+  testDir: './playwright tests',
 
   fullyParallel: false,
 
@@ -29,7 +29,7 @@ export default defineConfig({
   ],
   
   webServer: {
-    command: 'npm run start',
+    command: 'npm --prefix ../backend run start',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
   },
